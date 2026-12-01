@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,geometry}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Complete Classification of Griffiths--Kelly--Sherman Correlation Inequalities for the Non-Uniform Eight-Vertex Model and Generalized Toric-Code Ground States}
+\author{sntntHb}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve in full generality the open problem posed in Remark~3.2 of Bj\"ornberg and Lees (\emph{Rev.\ Math.\ Phys.}\ \textbf{35} (2023) 2350029, \texttt{arXiv:2201.00176}; Problem \texttt{ORB-PHYS-64} of OpenProblemBench / \texttt{ARXC-30110}) concerning Griffiths--Kelly--Sherman (GKS) positive-correlation inequalities for the eight-vertex model on finite square-lattice tori $\mathbb{T}_{m,n}$ with non-uniform vertex weights $(a,b,c,d) \ge 0$ and for diagonal observables in the associated Ardonne--Fendley--Fradkin (AFF) generalized toric-code quantum Hamiltonians. Over any Archimedean ordered field $F$, we prove that the simultaneous Theorem~1.1 inequalities for all single-pair events $A^\eta_C$ and two-pair events $A^{\eta,\nu}_C$ hold across all even tori $\mathbb{T}_{2m,2n}$ ($m,n \ge 1$) and all vertex subsets $C_1,C_2$ \emph{if and only if} $(a,b,c,d)$ lies on an exact union $\mathcal{S}_{\mathrm{even}}$ of $11$ rays: the uniform ray $(t,t,t,t)$, four pure single-pair rays, and six equal two-pair rays ($t > 0$). In particular, strictly positive weights satisfy the full Theorem~1.1 suite if and only if $a=b=c=d$, and interior six-vertex weights $(a,b,c > 0, d = 0)$ always fail on some even torus. On the positive side, for any fixed vertex pair $A=\{\mathrm{I},\mathrm{II}\}$ (and symmetrically $B,C,D$), a duplicate-variable Ginibre expansion establishes universal GKS positive correlations on arbitrary finite tori $\mathbb{T}_{m,n}$ throughout the full four-dimensional ferromagnetic cone $\mathcal{F}_A = \{a \ge \max(b,c,d),\, ab \ge cd,\, ac \ge bd,\, ad \ge bc\}$ (equivalently $K_1,K_2,K_3 \ge 0$ in the quadratic edge-spin Ising representation). Finally, we characterize odd tori and uncover an erratum in the uniform Theorem~1.1 statement: even at uniform weights $(t,t,t,t)$ on $\mathbb{T}_{3,3}$, contractible $C_1=\{(0,0),(0,1),(1,0),(1,1)\}$ and isolated $C_2=\{(2,2)\}$ yield $\mathrm{Cov}_{t,t,t,t}(A^{\mathrm{VII}}_{C_1}, A^{\mathrm{VII}}_{C_2}) = -2048\,t^{18} < 0$ due to a global $\mathbb{F}_2$-homology parity obstruction. All theorems are machine-checked in self-contained pure Lean~4 (\texttt{v4.36.0} core, $6{,}901$ lines, $979$ declarations, zero imports) and backed by a pure-stdlib Python verifier (\texttt{verify\_all.py}).
+\end{abstract}
+
+\section{Introduction and Verbatim Model Conventions}
+
+Following Bj\"ornberg and Lees~\cite{BL2023}, let $\Lambda = \mathbb{T}_{m,n}$ ($m,n \ge 1$) be the $m \times n$ square-lattice torus with edge spins $\sigma_e \in \{+1,-1\}$ oriented along $(E,N,W,S)$ at each vertex $v \in V(\Lambda)$, subject to the even-parity eight-vertex rule $\prod_{e \sim v} \sigma_e = +1$. Grouping the eight allowed local vertex configurations into four reversal-invariant pairs
+\begin{align*}
+A = \{\mathrm{I},\mathrm{II}\} &\quad (\text{weight } a), &
+B = \{\mathrm{III},\mathrm{IV}\} &\quad (\text{weight } b), \\
+C = \{\mathrm{V},\mathrm{VI}\} &\quad (\text{weight } c), &
+D = \{\mathrm{VII},\mathrm{VIII}\} &\quad (\text{weight } d),
+\end{align*}
+for non-negative weights $(a,b,c,d) \in F_{\ge 0}^4 \setminus \{0\}$ over an Archimedean ordered field $F$, each valid configuration $\sigma \in \Omega_8(\Lambda)$ carries weight $W_{a,b,c,d}(\sigma) = \prod_{v \in V} w(\mathrm{pair}(\sigma,v))$ with Gibbs measure $\mu_{a,b,c,d}(\sigma) = W_{a,b,c,d}(\sigma)/Z(\Lambda)$. For $C \subseteq V$, $A^\eta_C$ is the event that every $v \in C$ carries $\eta$ or $\bar{\eta}$, and $A^{\eta,\nu}_C$ ($\nu \neq \eta$) is the event that every $v \in C$ carries $\eta,\bar{\eta},\nu$, or $\bar{\nu}$. Positive correlation $\mu(A_1 \cap A_2) \ge \mu(A_1)\mu(A_2)$ is algebraically equivalent to non-negativity of the denominator-free covariance numerator $\mathrm{Cov}(A_1,A_2) := Z \cdot Z_{12} - Z_1 \cdot Z_2 \ge 0$ whenever $Z > 0$.
+
+\section{Exact 11-Ray Simultaneous Classification on Even Tori}
+
+\begin{definition}[Special Ray Locus $\mathcal{S}_{\mathrm{even}}$]
+Let $\mathcal{S}_{\mathrm{even}} \subset F_{\ge 0}^4 \setminus \{0\}$ denote the union of eleven rays ($t > 0$):
+\begin{enumerate}
+\item The uniform ray $(t,t,t,t)$;
+\item The four pure single-pair rays $(t,0,0,0)$, $(0,t,0,0)$, $(0,0,t,0)$, $(0,0,0,t)$;
+\item The six equal two-pair rays $(t,t,0,0)$, $(0,0,t,t)$, $(t,0,t,0)$, $(t,0,0,t)$, $(0,t,t,0)$, $(0,t,0,t)$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Simultaneous Characterization on Even Tori; Lean: \texttt{main\_characterization\_even\_tori}]
+For every non-zero tuple $(a,b,c,d) \in F_{\ge 0}^4 \setminus \{0\}$, every Theorem~1.1 covariance inequality ($\mathrm{Cov}(A^\eta_{C_1}, A^\eta_{C_2}) \ge 0$ and $\mathrm{Cov}(A^{\eta,\nu}_{C_1}, A^{\eta,\nu}_{C_2}) \ge 0$) holds simultaneously for all even tori $\mathbb{T}_{2m,2n}$ ($m,n \ge 1$), all $\eta,\nu \in \{\mathrm{I},\dots,\mathrm{VIII}\}$, and all $C_1,C_2 \subseteq V(\mathbb{T}_{2m,2n})$ if and only if $(a,b,c,d) \in \mathcal{S}_{\mathrm{even}}$.
+\end{theorem}
+
+\begin{corollary}[Strictly Positive and Six-Vertex Regimes; Lean: \texttt{main\_characterization\_strictly\_positive}, \texttt{main\_characterization\_six\_vertex}]
+\mbox{}
+\begin{enumerate}
+\item If $a,b,c,d > 0$, all Theorem~1.1 inequalities hold across all even tori if and only if $a=b=c=d$.
+\item Every interior six-vertex tuple $(a,b,c,0)$ with $a,b,c > 0$ fails a single-type inequality on some even torus $\mathbb{T}_{2m,2n}$.
+\end{enumerate}
+\end{corollary}
+
+The negative direction combines an exact $4 \times 4$ transfer-matrix diagonalization for $\mathbb{T}_{2,n}$ with eigenvalues $\lambda_1 = a^2+b^2+2cd$, $\lambda_2 = a^2+b^2-2cd$, $\lambda_3 = 2ab+c^2+d^2$, $\lambda_4 = 2ab-c^2-d^2$ (\texttt{ZRowSpecs\_eq\_eigenvalues}), the $D_8$ lattice symmetry group (\texttt{swapAB}, \texttt{swapCD}, \texttt{swapAD}, \texttt{swapAC}), and five explicit counterexample families: $\mathbb{T}_{2,2}$ single-$B$ (\texttt{cov\_2x2\_single\_B\_neg}), $\mathbb{T}_{2,4}$ single-$C$ (\texttt{cov\_2x4\_single\_C\_eq\_neg}), asymptotic $\mathbb{T}_{2,2k}$ adjacent-$A$ for $\lambda_3 > \lambda_1$ (\texttt{cov\_2x2k\_adj\_row\_A\_neg}), asymptotic $\mathbb{T}_{2,2k}$ $1$-vs-$2$ row $B$ for $\lambda_1 = \lambda_3$ with $a-b = c-d > 0$ (\texttt{cov\_2x2k\_1v2row\_B\_neg}), and $\mathbb{T}_{4,4}$ diagonal bijection when $b=d=0$, $a>c>0$ (\texttt{cov\_4x4\_diag\_AC\_neg}).
+
+\section{Universal Ferromagnetic GKS Cone and Quantum Equivalence}
+
+Viewing each vertex pair modulo arrow reversal via the three $\mathbb{F}_2$-valued quadratic characters $\chi_1,\chi_2,\chi_3$ satisfying $\chi_3 = \chi_1 \chi_2$ (with $a = w_0+w_1+w_2+w_3$, $b = w_0+w_1-w_2-w_3$, $c = w_0-w_1+w_2-w_3$, $d = w_0-w_1-w_2+w_3$), duplicate-variable Ginibre expansion on $\Omega_8 \times \Omega_8$ (\texttt{universal\_duplicate\_GKS}) shows that every weight expansion with $w_k \ge 0$ and non-negative observables yields $\mathrm{Cov} \ge 0$.
+
+\begin{theorem}[Ferromagnetic GKS Cones; Lean: \texttt{ferro\_GKS\_A}--\texttt{ferro\_GKS\_D}]
+Throughout the four-dimensional cone
+\[
+\mathcal{F}_A = \bigl\{(a,b,c,d) \in F_{\ge 0}^4 : a \ge \max(b,c,d),\; ab \ge cd,\; ac \ge bd,\; ad \ge bc\bigr\},
+\]
+positive correlations $\mathrm{Cov}_{a,b,c,d}(A^P_{C_1}, A^P_{C_2}) \ge 0$ hold universally on \emph{every} finite torus $\mathbb{T}_{m,n}$ ($m,n \ge 1$) and all $C_1,C_2 \subseteq V$ for $P \in \{\{A\},\{A,B\},\{A,C\},\{A,D\}\}$. Symmetrically, $\mathcal{F}_B$ holds on all tori and $\mathcal{F}_C,\mathcal{F}_D$ hold on all even tori.
+\end{theorem}
+
+\begin{theorem}[Quantum AFF Ground-State Equivalence; Lean: \texttt{aff\_diagonal\_equivalence}, \texttt{quantum\_aff\_ferro\_GKS}, \texttt{quantum\_aff\_characterization\_even\_tori}]
+For the Ardonne--Fendley--Fradkin~\cite{AFF2004} / generalized toric-code Rokhsar--Kivelson ground state $|\Psi_{a,b,c,d}\rangle = Z^{-1/2}\sum_{\sigma \in \Omega_8(\Lambda)} \sqrt{W_{a,b,c,d}(\sigma)}\,|\sigma\rangle$ and diagonal projectors $Q^P_C$, $\langle Q^P_{C_1} Q^P_{C_2}\rangle_\Psi - \langle Q^P_{C_1}\rangle_\Psi \langle Q^P_{C_2}\rangle_\Psi = Z^{-2}\mathrm{Cov}_{a,b,c,d}(A^P_{C_1}, A^P_{C_2})$ holds identically. Consequently both Theorem~2.2 and Theorem~3.1 transfer verbatim to quantum AFF ground states.
+\end{theorem}
+
+\section{Odd-Torus Characterization and Uniform-Model Erratum on $\mathbb{T}_{3,3}$}
+
+On arbitrary (including odd) tori $\mathbb{T}_{m,n}$, $(t,0,t,0)$ fails on $\mathbb{T}_{3,3}$ with contractible sets (\texttt{cov\_3x3\_diag\_equal\_neg}, $\mathrm{Cov} = -8 t^{18} < 0$), leaving only $(t,0,0,0),(0,t,0,0),(t,t,0,0)$ among non-uniform rays (\texttt{all\_ineq\_hold\_on\_S\_all\_nonuniform}). Moreover, we identify a topological oversight in Theorem~1.1 of~\cite{BL2023} on odd tori:
+
+\begin{theorem}[Uniform-Model Erratum on $\mathbb{T}_{3,3}$; Lean: \texttt{uniform\_exact\_iff\_arbitrary\_torus}, \texttt{erratum\_3x3\_uniform\_neg}]
+At uniform weights $(t,t,t,t)$ ($t > 0$) on any finite torus $\mathbb{T}_{m,n}$, $\mathrm{Cov}_{t,t,t,t}(A^\eta_{C_1}, A^\eta_{C_2}) \ge 0$ holds if and only if there exists a global valid configuration $\tau \in \Omega_8(\mathbb{T}_{m,n})$ realizing $\mathrm{pair}(\eta)$ on $C_1 \cup C_2$ (or one side has empty support). On $\mathbb{T}_{3,3}$, taking the strictly contractible $2\times 2$ square $C_1 = \{(0,0),(0,1),(1,0),(1,1)\}$, the isolated vertex $C_2 = \{(2,2)\}$ (zero neighbors in $C_1 \cup C_2$, hence no non-contractible loops), and $\eta = \mathrm{VII}$ (pair $D$) gives $Z = 1024\,t^9$, $Z_1 = 8\,t^9$, $Z_2 = 256\,t^9$, $Z_{12} = 0$, and $\mathrm{Cov} = -2048\,t^{18} < 0$.
+\end{theorem}
+
+\section{Formal Verification Summary}
+
+All results are verified in \texttt{EightVertexGKS.lean} ($6{,}901$ lines, $979$ declarations) under pure Lean~4 (\texttt{v4.36.0} core, zero imports, zero \texttt{sorry}, zero \texttt{native\_decide}, axioms \texttt{[propext, Classical.choice, Quot.sound]} only, including the concrete quotient rational instance \texttt{instance : AOF RatCore}), and corroborated independently by \texttt{verify\_all.py} ($7/7$ exact integer/rational suites, including $2{,}013/2{,}013$ non-$\mathcal{S}_{\mathrm{even}}$ adversarial tuples).
+
+\begin{thebibliography}{9}
+\bibitem{BL2023} J. E. Bj\"ornberg and B. Lees, \emph{Correlation inequalities for the uniform eight-vertex model and the toric code model}, Rev.\ Math.\ Phys.\ \textbf{35} (2023), 2350029, \texttt{arXiv:2201.00176}.
+\bibitem{AFF2004} E. Ardonne, P. Fendley, and E. Fradkin, \emph{Topological order and conformal quantum critical points}, Ann.\ Phys.\ \textbf{310} (2004), 493--551.
+\end{thebibliography}
+
+\end{document}

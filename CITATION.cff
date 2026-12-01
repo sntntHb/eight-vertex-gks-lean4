@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, paper, or verification suite, please cite it using these metadata."
+title: "Complete Classification of Griffiths-Kelly-Sherman Correlation Inequalities for the Non-Uniform Eight-Vertex Model in Lean 4"
+type: software
+authors:
+  - alias: "sntntHb"
+version: "1.0.0"
+date-released: "2026-12-01"
+repository-code: "https://github.com/sntntHb/eight-vertex-gks-lean4"
+license: "MIT"
+keywords:
+  - "eight-vertex model"
+  - "GKS inequalities"
+  - "toric code"
+  - "Lean 4"
+  - "formal verification"

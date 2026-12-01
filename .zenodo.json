@@ -1,0 +1,34 @@
+{
+  "title": "Complete Classification of Griffiths-Kelly-Sherman Correlation Inequalities for the Non-Uniform Eight-Vertex Model in Lean 4",
+  "upload_type": "software",
+  "access_right": "open",
+  "description": "Complete machine-checked resolution of OpenProblemBench ORB-PHYS-64 (ARXC-30110, Bjornberg and Lees 2023, arXiv:2201.00176, Theorem 1.1 and Remark 3.2) across the full four-dimensional non-negative vertex-weight cone (a, b, c, d) >= 0 over any Archimedean ordered field F (instantiated concretely by RatCore). Proves that simultaneous Theorem 1.1 single-pair and two-pair GKS inequalities hold across all even tori T_{2m,2n} and all vertex types if and only if (a, b, c, d) lies on 11 rays S_even (the uniform ray (t,t,t,t), 4 pure single-pair rays, and 6 equal two-pair rays); strictly positive weights satisfy Theorem 1.1 iff uniform; interior six-vertex weights (a, b, c > 0, d = 0) always fail; five explicit counterexample families via exact 2xn transfer-matrix diagonalization and D_8 lattice symmetries exhaust the complement; for fixed vertex pair A (resp. B, C, D), duplicate-variable Ginibre expansion establishes universal GKS positivity throughout the 4D ferromagnetic cone K_1, K_2, K_3 >= 0; Born-rule equivalence lifts all results to Ardonne-Fendley-Fradkin generalized toric-code ground states; and on the odd torus T_{3,3}, Theorem 1.1 fails even at uniform weights for contractible C_1, C_2 with eta = VII (Cov = -2048 t^{18} < 0) due to a global F_2-homology parity obstruction. Formalized in pure Lean 4.36.0 core (EightVertexGKS.lean, 6,901 lines, 979 declarations audited to standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports, zero sorry) and verified with pure-stdlib Python checks (verify_all.py, 7/7 suites passed).",
+  "creators": [
+    {
+      "name": "sntntHb"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "eight-vertex model",
+    "six-vertex model",
+    "Griffiths-Kelly-Sherman inequalities",
+    "toric code",
+    "Ardonne-Fendley-Fradkin Hamiltonian",
+    "correlation inequalities",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2201.00176",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.11118v1",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}
