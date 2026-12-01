@@ -1,6 +1,10 @@
 # Complete Classification of Non-Uniform Eight-Vertex GKS Correlation Inequalities (`ORB-PHYS-64`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24710070.svg)](https://doi.org/10.5281/zenodo.24710070)
 [![Unsolved Science PR #3348](https://img.shields.io/badge/unsolved--science-PR%20%233348-blue)](https://github.com/Okidoki9903/unsolved-science/pull/3348)
+
+- **Zenodo Archive (v1.0.0):** [https://doi.org/10.5281/zenodo.24710070](https://doi.org/10.5281/zenodo.24710070) ([Record 24710070](https://zenodo.org/records/24710070))
+- **Concept DOI (all versions):** [https://doi.org/10.5281/zenodo.24710069](https://doi.org/10.5281/zenodo.24710069)
 
 A **self-contained pure Lean 4 (`v4.36.0`) core formalization** and standalone mathematical paper resolving **ORB-PHYS-64** inside OpenProblemBench (`ARXC-30110`, [`arXiv:2610.11118v1`](https://arxiv.org/abs/2610.11118v1)): characterizing Griffiths–Kelly–Sherman (GKS) positive-correlation inequalities for the eight-vertex model with general non-uniform vertex weights $`(a, b, c, d) \ge 0`$ and diagonal observables of Ardonne–Fendley–Fradkin (AFF) generalized toric-code ground states (Björnberg & Lees 2023, [`arXiv:2201.00176`](https://arxiv.org/abs/2201.00176), Theorem 1.1 & Remark 3.2).
 
